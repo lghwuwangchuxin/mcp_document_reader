@@ -1,0 +1,3 @@
+[console_scripts]
+mcp-doc-client = mcp_document_reader.client.cli:main
+mcp-document-reader = mcp_document_reader.server.app:main

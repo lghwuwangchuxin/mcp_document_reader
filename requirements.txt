@@ -1,0 +1,17 @@
+# MCP Document Reader 依赖
+
+# 核心依赖
+mcp>=1.0.0
+anthropic>=0.39.0
+anyio>=4.0.0
+PyYAML>=6.0.0          # 配置文件解析
+
+# SSE 传输支持
+starlette>=0.27.0      # ASGI 框架
+uvicorn>=0.23.0        # ASGI 服务器
+
+# 文档格式支持（按需安装）
+PyPDF2>=3.0.0          # PDF 文档
+python-docx>=1.0.0     # Word 文档 (.docx)
+python-pptx>=0.6.0     # PowerPoint 文档 (.pptx)
+openpyxl>=3.1.0        # Excel 文档 (.xlsx)

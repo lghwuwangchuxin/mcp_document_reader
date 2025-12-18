@@ -1,0 +1,6 @@
+{
+  "name": "测试JSON",
+  "version": "1.0.0",
+  "features": ["读取", "解析", "输出"],
+  "enabled": true
+}

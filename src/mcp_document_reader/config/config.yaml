@@ -1,0 +1,121 @@
+# MCP 文档读取服务配置文件
+# ================================
+
+# 服务器配置
+server:
+  name: "document-reader"
+  version: "1.0.0"
+
+  # 传输层配置
+  transport:
+    default: "stdio"  # stdio 或 sse
+    sse:
+      host: "127.0.0.1"
+      port: 8000
+      message_endpoint: "/messages/"
+      sse_endpoint: "/sse"
+      health_endpoint: "/health"
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 文档处理配置
+document:
+  # 文件大小限制 (字节)
+  max_file_size: 10485760  # 10MB
+
+  # 默认最大返回长度 (字符数)
+  default_max_length: 10000
+
+  # 列表显示最大文件数
+  max_list_files: 50
+
+  # Excel 读取限制
+  excel:
+    max_rows: 100
+    max_columns: 20
+
+  # 支持的文本文件扩展名
+  text_extensions:
+    - ".txt"
+    - ".md"
+    - ".csv"
+    - ".json"
+    - ".xml"
+    - ".html"
+    - ".htm"
+    - ".log"
+    - ".ini"
+    - ".cfg"
+    - ".yaml"
+    - ".yml"
+    # 代码文件
+    - ".py"
+    - ".js"
+    - ".ts"
+    - ".java"
+    - ".c"
+    - ".cpp"
+    - ".h"
+    - ".go"
+    - ".rs"
+    - ".sh"
+    - ".sql"
+    - ".css"
+    - ".scss"
+    - ".vue"
+    - ".jsx"
+    - ".tsx"
+
+  # 默认文档扩展名过滤
+  default_extensions: ".txt,.md,.pdf,.docx,.pptx,.xlsx"
+
+  # 文件类型描述映射
+  file_type_descriptions:
+    ".txt": "文本文件"
+    ".md": "Markdown 文档"
+    ".pdf": "PDF 文档"
+    ".docx": "Word 文档"
+    ".pptx": "PowerPoint 演示文稿"
+    ".xlsx": "Excel 工作簿"
+    ".xls": "Excel 工作簿"
+    ".csv": "CSV 数据表"
+    ".json": "JSON 数据"
+    ".xml": "XML 文档"
+    ".html": "HTML 网页"
+    ".htm": "HTML 网页"
+    ".log": "日志文件"
+    ".yaml": "YAML 配置"
+    ".yml": "YAML 配置"
+    ".py": "Python 脚本"
+    ".js": "JavaScript 脚本"
+    ".ts": "TypeScript 脚本"
+    ".java": "Java 源码"
+    ".c": "C 源码"
+    ".cpp": "C++ 源码"
+    ".go": "Go 源码"
+    ".rs": "Rust 源码"
+    ".sh": "Shell 脚本"
+    ".sql": "SQL 脚本"
+
+# Claude 客户端配置
+claude:
+  # 默认模型
+  model: "claude-sonnet-4-20250514"
+
+  # 最大 Token 数
+  max_tokens: 4096
+
+  # 系统提示词
+  system_prompt: |
+    你是一个智能文档助手，可以帮助用户读取和分析各种文档。
+    你可以使用以下工具来处理文档：
+
+    1. read_document - 读取文档内容（支持 txt, md, pdf, docx, pptx, xlsx）
+    2. list_documents - 列出目录下的文档文件
+    3. get_document_info - 获取文档的元数据信息
+
+    当用户询问关于文档的问题时，请主动使用这些工具来获取信息。
+    回答要准确、简洁，使用中文回复。
