@@ -606,6 +606,125 @@ MCP_LOG_LEVEL=WARNING mcp-document-reader # 仅警告和错误
 MCP_LOG_LEVEL=ERROR mcp-document-reader   # 仅错误
 ```
 
+### MCP Inspector 调试
+
+MCP Inspector 是官方提供的可视化调试工具，可用于测试和调试 MCP 服务器。
+
+#### 安装 MCP Inspector
+
+```bash
+# 使用 npx 直接运行（推荐，无需安装）
+npx @modelcontextprotocol/inspector
+
+# 或全局安装
+npm install -g @modelcontextprotocol/inspector
+mcp-inspector
+```
+
+#### 使用 MCP Inspector 调试本服务
+
+**方式 1：调试 stdio 模式**
+
+```bash
+# 启动 Inspector 并连接到 stdio 服务
+npx @modelcontextprotocol/inspector \
+  /Users/liuguanghu/PythonPorject/mcp_document_reader/.venv/bin/python \
+  -m mcp_document_reader
+```
+
+**方式 2：使用环境变量**
+
+```bash
+# 如果需要传递环境变量
+npx @modelcontextprotocol/inspector \
+  --env MCP_LOG_LEVEL=DEBUG \
+  /Users/liuguanghu/PythonPorject/mcp_document_reader/.venv/bin/python \
+  -m mcp_document_reader
+```
+
+**方式 3：调试 SSE 模式**
+
+```bash
+# 终端 1：启动 SSE 服务
+mcp-document-reader --transport sse --port 8000
+
+# 终端 2：使用 Inspector 连接 SSE
+npx @modelcontextprotocol/inspector --url http://localhost:8000/sse
+```
+
+#### Inspector 功能说明
+
+启动后，在浏览器中打开 Inspector 界面（默认 http://localhost:5173）：
+
+| 功能 | 说明 |
+|------|------|
+| **Tools** | 查看所有可用工具，可直接调用测试 |
+| **Resources** | 查看服务器提供的资源 |
+| **Prompts** | 查看预定义的提示模板 |
+| **Logs** | 实时查看服务器日志 |
+| **Messages** | 查看 MCP 协议消息交互 |
+
+#### Inspector 调试示例
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  MCP Inspector                               http://localhost:5173  │
+├─────────────────────────────────────────────────────────────┤
+│  Server: document-reader v1.0.0                              │
+│  Status: ● Connected                                         │
+├─────────────────────────────────────────────────────────────┤
+│  Tools (3)                                                   │
+│  ├── read_document      读取文档内容                          │
+│  ├── list_documents     列出目录文档                          │
+│  └── get_document_info  获取文档信息                          │
+├─────────────────────────────────────────────────────────────┤
+│  Test Tool Call:                                             │
+│  Tool: read_document                                         │
+│  Parameters:                                                 │
+│    file_path: ./test_files/test.txt                         │
+│    max_length: 1000                                          │
+│  [Execute]                                                   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+#### 常用调试场景
+
+**1. 测试工具是否正确注册**
+
+```bash
+# 启动 Inspector 后，在 Tools 标签页查看
+# 应该显示: read_document, list_documents, get_document_info
+```
+
+**2. 测试文档读取功能**
+
+```bash
+# 在 Inspector 中调用 read_document 工具
+# Tool: read_document
+# Parameters: {"file_path": "./test_files/test.txt"}
+```
+
+**3. 查看协议消息**
+
+```bash
+# 在 Messages 标签页可以看到完整的 MCP 协议交互
+# 包括: initialize, tools/list, tools/call 等消息
+```
+
+**4. 排查连接问题**
+
+```bash
+# 如果连接失败，检查:
+# 1. 服务器是否正常启动
+# 2. Python 路径是否正确
+# 3. 依赖是否完整安装
+
+# 开启详细日志
+MCP_LOG_LEVEL=DEBUG npx @modelcontextprotocol/inspector \
+  /Users/liuguanghu/PythonPorject/mcp_document_reader/.venv/bin/python \
+  -m mcp_document_reader
+```
+
 ### 完整调试脚本
 
 ```bash
